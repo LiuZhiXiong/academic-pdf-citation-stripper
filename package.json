@@ -1,0 +1,45 @@
+{
+  "name": "academic-pdf-citation-stripper",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and ESM library that cleans extracted academic paper text for natural Text-to-Speech (TTS) playback and outputs a structured Skip Report.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "academic-pdf-citation-stripper": "./bin/academic-pdf-citation-stripper.js",
+    "strip-citations": "./bin/academic-pdf-citation-stripper.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "examples/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [
+    "academic-pdf",
+    "text-to-speech",
+    "speechify-alternative",
+    "research-papers",
+    "local-first",
+    "tts",
+    "pdf-cleaner"
+  ],
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}

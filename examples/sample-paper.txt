@@ -1,0 +1,43 @@
+arXiv:2503.11428v2 [cs.CL] 18 Mar 2025
+Preprint. Under review.
+
+Low-Latency On-Device Speech Synthesis for Long-Form Technical Documents
+
+Elena Vance, Marcus Chen, Priya Nair
+
+Abstract
+Reading dense research papers aloud with standard Text-to-Speech (TTS) systems is tiring because raw PDF text contains running headers, page numbers, dense inline citations (Smith et al., 2024), and raw project URLs (https://example.org/models/speech-v2). In this work, we evaluate a lightweight local prepro-
+cessing pipeline paired with compact neural trans-
+former vocoders [1, 4-6]. Across 120 peer-reviewed papers published between (1998–2024), citation-aware cleaning reduces spoken clutter by over 28% while keeping technical meaning intact (see Figure 2).
+
+I. Introduction
+Modern sequence-to-sequence speech architec-
+tures have achieved state-of-the-art naturalness across conversational benchmarks (e.g., Vaswani et al., 2017; Devlin et al., 2019). Yet academic documents present distinct structural artifacts [2–5, 11]. Repeated conference banners, numeric references [12; 15; 18], and author-year lists (Smith & Jones, 2020; Lee et al., 2023a, b) interrupt sentence cadence and force listeners to hear dozens of spoken digits per paragraph (see Brown et al., 2020, p. 42).
+
+1
+Preprint. Under review.
+Proceedings of NeurIPS 2025
+
+II. System Design & Local Quantization
+Our pipeline runs entirely on consumer hardware [Note: measured on a single laptop CPU] with a compact memory footprint (about 80 MB). Rather than relying on cloud APIs (OpenAI, 2023), we apply 8-bit weight quantiza-
+tion and deterministic text normalization written in standard tooling (e.g., Python and Rust).
+
+For reproducibility, we release [the benchmark suite](https://github.com/example/local-tts-bench) alongside the public evaluation dataset (doi:10.1038/s41586-021-03819-2; arXiv:2406.03807v1). Additional supplementary tables are archived in the journal repository (10.1145/3589334.3645512).
+
+- 2 -
+Preprint. Under review.
+Proceedings of NeurIPS 2025
+
+III. Conclusion
+Removing non-spoken academic scaffolding before synthesis turns technical PDFs into clear, podcast-like audio without losing substantive prose (Smith, 2020, 2021). Future work will expand multilingual equation verbalization [19].
+
+© 2025 IEEE. Personal use is permitted, but republication requires permission.
+Page 3 of 3
+
+References
+[1] A. Vaswani et al., "Attention Is All You Need," Advances in Neural Information Processing Systems, 2017.
+[2] J. Devlin et al., "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," NAACL, 2019.
+[3] T. Brown et al., "Language Models are Few-Shot Learners," NeurIPS, 2020.
+[4] J. Smith and R. Jones, "Acoustic Fluency in Long-Form Technical Narration," IEEE TASLP, 2020.
+[5] H. Lee et al., "Structured PDF Parsing for Accessibility," ACL, 2023.
+[6] OpenAI, "GPT-4 Technical Report," arXiv:2303.08774, 2023.
